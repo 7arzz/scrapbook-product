@@ -1,5 +1,3 @@
-import React from 'react';
-
 const Doodle = ({ name, text }) => {
   switch (name) {
     case 'envelope':

@@ -27,7 +27,7 @@ export const journalData = [
     id: 1,
     front: {
       template: "cover",
-      title: "Memories for :\n[Recipent Name]",
+      title: "Memories for :\n[Recipient Name]",
       className: "cover-main",
       lines: []
     },

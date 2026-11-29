@@ -283,6 +283,162 @@
   left: -40px;
 }
 
+/* ================================
+   3D SCRAPBOOK CENTER SPINE RINGS
+================================ */
+.scrapbook-spine-3d {
+  position: absolute;
+  top: 34px;
+  bottom: 34px;
+  left: 0;
+  width: 62px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  transform: translateX(-50%) translateZ(6px) scale(0.94);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 40;
+  transition:
+    opacity 0.42s ease,
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.scrapbook-spine-3d.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateZ(16px) scale(1);
+}
+
+/* Subtle recessed spine channel running down the exact center seam */
+.spine-gutter-channel {
+  position: absolute;
+  top: -28px;
+  bottom: -28px;
+  left: 50%;
+  width: 10px;
+  transform: translateX(-50%) translateZ(-6px);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(72, 18, 36, 0.24) 38%,
+    rgba(42, 8, 20, 0.38) 50%,
+    rgba(72, 18, 36, 0.24) 62%,
+    transparent 100%
+  );
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.spine-ring-unit {
+  position: relative;
+  width: 100%;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+/* Punched holes on left & right pages */
+.ring-hole {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  transform: translateY(-50%) translateZ(-4px);
+  background: radial-gradient(
+    circle at 38% 35%,
+    #4f2030 0%,
+    #2d0d19 65%,
+    #1c0710 100%
+  );
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.ring-hole.left {
+  left: 3px;
+}
+
+.ring-hole.right {
+  right: 3px;
+}
+
+/* 3D Twin-Wire Metallic Binder Coils arching across spine */
+.ring-wire {
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  height: 6.5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    #fff9e8 0%,
+    var(--accent-color) 32%,
+    color-mix(in srgb, var(--accent-color) 62%, #4a2310) 74%,
+    color-mix(in srgb, var(--accent-color) 40%, #261006) 100%
+  );
+  box-shadow:
+    0 4px 7px rgba(68, 16, 34, 0.34),
+    0 1px 2px rgba(45, 10, 22, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85);
+  transform: translateZ(4px) rotateX(18deg);
+}
+
+.ring-wire::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 16%;
+  right: 16%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.88),
+    transparent
+  );
+}
+
+.ring-wire.top {
+  top: 5px;
+}
+
+.ring-wire.bottom {
+  bottom: 5px;
+}
+
+/* 3D Hanging Heart Charm on the center ring */
+.ring-center-charm {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateZ(9px);
+  font-size: 0.88rem;
+  line-height: 1;
+  color: var(--accent-pop);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.65),
+    0 4px 8px rgba(85, 18, 40, 0.35);
+  animation: charmSway 3.6s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@keyframes charmSway {
+  0%,
+  100% {
+    transform: translateX(-50%) translateZ(9px) rotate(-6deg);
+  }
+  50% {
+    transform: translateX(-50%) translateZ(9px) rotate(6deg);
+  }
+}
+
 .journal-paper {
   position: absolute;
   width: 100%;
@@ -444,7 +600,7 @@
   background-position:
     0 0,
     0 18px;
-  padding: 46px 38px 42px 34px;
+  padding: 46px 46px 42px 32px;
 }
 
 .note-content {
@@ -1202,13 +1358,13 @@ p.underlined-purple {
 .photo-frame {
   position: relative;
   background: #fffdf8;
-  padding: 9px 9px 28px 9px;
+  padding: 11px 11px 34px 11px;
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.08),
-    0 10px 22px rgba(30, 20, 10, 0.22);
+    0 12px 26px rgba(30, 20, 10, 0.22);
   margin: 12px auto 6px;
-  max-width: 68%;
-  transform: rotate(-2.2deg);
+  max-width: 86%;
+  transform: rotate(-2deg);
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.35s ease;
@@ -1219,11 +1375,11 @@ p.underlined-purple {
 .photo-frame::before {
   content: "";
   position: absolute;
-  top: -10px;
+  top: -11px;
   left: 50%;
   transform: translateX(-50%) rotate(2deg);
-  width: 66px;
-  height: 19px;
+  width: 78px;
+  height: 21px;
   background: var(--tape-color);
   border-left: 1px dashed rgba(255, 255, 255, 0.55);
   border-right: 1px dashed rgba(255, 255, 255, 0.55);
@@ -1303,8 +1459,8 @@ p.underlined-purple {
 }
 
 .page-1 .photo-frame {
-  max-width: 58%;
-  margin-top: 6px;
+  max-width: 82%;
+  margin-top: 8px;
 }
 
 /* Page-2 specific: reserve right side for the balloon sticker */

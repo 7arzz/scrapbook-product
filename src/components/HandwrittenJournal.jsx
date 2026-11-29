@@ -408,6 +408,22 @@ const HandwrittenJournal = () => {
           onClick={handleBookClick}
         >
           <div className="bookmark-ribbon" aria-hidden="true" />
+          {/* 3D Scrapbook Center Spine Rings (visible when book is open) */}
+          <div
+            className={`scrapbook-spine-3d ${isOpen ? "visible" : ""}`}
+            aria-hidden="true"
+          >
+            <div className="spine-gutter-channel" />
+            {Array.from({ length: 7 }, (_, i) => (
+              <div key={i} className="spine-ring-unit">
+                <span className="ring-hole left" />
+                <span className="ring-hole right" />
+                <span className="ring-wire top" />
+                <span className="ring-wire bottom" />
+                {i === 3 && <span className="ring-center-charm">♥</span>}
+              </div>
+            ))}
+          </div>
           {journalData.map((paper, index) => {
             const frontPageNum = index === 0 ? null : index * 2;
             const backPageNum =
